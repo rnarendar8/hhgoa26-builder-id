@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090615">
+<title>HH Goa '26 — Builder ID Card</title>
+<style>
+:root{--bg:#080511;--panel:#11101d;--purple:#8b43e8;--purple2:#b65cf3;--cream:#fbf8f0;--ink:#171020;--muted:#a8a1b4;--line:#3a3448}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 82% 15%,#6324a52b,transparent 28%),radial-gradient(circle at 18% 50%,#8d43d21a,transparent 35%)}
+.app{position:relative;min-height:100vh}
+.nav{width:min(1220px,100%);margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:11px;align-items:center;font-weight:950;letter-spacing:.04em}.logoMark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#9d49ef,#5d27a6);display:grid;place-items:center;box-shadow:0 10px 30px #8d3ed744}.logo small{display:block;color:#8f879d;font-size:9px;letter-spacing:.19em;margin-top:3px}
+.hash{border:1px solid #3a2d51;background:#171126;border-radius:11px;padding:9px 13px;font-size:12px;color:#d9c8ed}
+.hero{width:min(1220px,100%);margin:auto;padding:42px 24px 34px;display:grid;grid-template-columns:440px 1fr;gap:44px;align-items:center}
+h1{font-size:56px;line-height:.98;letter-spacing:-.055em;margin:0}.gradient{background:linear-gradient(90deg,#fff,#b75ff3);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:#d1cbd8;font-size:19px;line-height:1.5;max-width:460px;margin:22px 0 0}
+.form{margin-top:34px;background:linear-gradient(180deg,#151321f5,#0f0d17f5);border:1px solid #3b3547;border-radius:24px;padding:22px;box-shadow:0 25px 80px #0008}
+.step{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:900;margin-bottom:13px}.num{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#b35cf0,#6d2db9);box-shadow:0 8px 22px #8d3ed733}
+.upload{border:1.5px dashed #5d536b;border-radius:16px;min-height:130px;display:grid;place-items:center;text-align:center;background:#0d0b15;cursor:pointer;transition:.2s}.upload:hover,.upload.drag{border-color:#ae5af2;background:#141021}.upload strong{display:block;font-size:14px}.upload span{display:block;color:#8d8797;font-size:11px;margin-top:7px}.cloud{font-size:27px;margin-bottom:4px;color:#b75cf3}.file{color:#8f8999;font-size:10px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#photo{display:none}label{display:block;font-size:12px;color:#bcb5c7;margin:17px 0 7px}input,select{width:100%;padding:13px 14px;border:1px solid #423b4d;background:#0b0910;color:#fff;border-radius:11px;outline:none}input:focus,select:focus{border-color:#a34df0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.titleRow{display:grid;grid-template-columns:1fr 45px;gap:8px}.regen{border:0;border-radius:11px;background:#7c36c9;color:white;font-size:18px;cursor:pointer}
+.generate{width:100%;margin-top:18px;padding:14px;border:0;border-radius:11px;background:linear-gradient(90deg,#bc5ff0,#7432ce);color:#fff;font-weight:950;font-size:15px;box-shadow:0 12px 30px #8a39d444;cursor:pointer}
+.previewWrap{display:flex;justify-content:center;align-items:center}.lanyard{position:relative;width:min(100%,650px);padding-top:0}.strap{height:140px;width:210px;margin:0 auto -50px;border:24px solid #612ca1;border-bottom:0;border-radius:100px 100px 0 0;transform:rotate(2deg);box-shadow:inset 0 0 0 3px #a75ee0,0 20px 30px #0005;position:relative;z-index:0}.strap:after{content:"HH GOA '26  •  HH GOA '26";position:absolute;top:33px;left:7px;color:#f3dfff;font-weight:900;font-size:10px;white-space:nowrap;transform:rotate(0deg)}
+.clip{position:relative;margin:-1px auto -15px;width:70px;height:78px;z-index:3}.clip:before{content:"";position:absolute;left:28px;top:0;width:14px;height:72px;background:linear-gradient(#d7d7d7,#777,#ddd);border-radius:8px}.clip:after{content:"";position:absolute;left:14px;top:45px;width:42px;height:25px;border:7px solid #aaa;border-radius:50%}
+.idcard{position:relative;z-index:2;width:min(100%,520px);margin:auto;aspect-ratio: .73;border-radius:25px;background:linear-gradient(150deg,#67309a,#9d4ac8 44%,#fff 44.5%,#fff 78%,#7b36ba 78.5%);box-shadow:0 35px 70px #000b,0 0 0 1px #c980ef55;overflow:hidden;color:#171020;transform:rotate(-1deg)}
+.idTop{height:29%;padding:31px 34px;display:flex;justify-content:space-between;color:#fff}.event{font-size:25px;font-weight:950;letter-spacing:-.04em}.event small{font-size:9px;display:block;letter-spacing:.12em;opacity:.8;margin-top:5px}.badge{border:1px solid #ffffff77;border-radius:8px;padding:7px 10px;height:max-content;font-size:10px;font-weight:900}
+.photoRing{position:absolute;top:22%;left:50%;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;padding:7px;background:#fff;border:5px solid #d6b8e8;box-shadow:0 8px 30px #32103b55}.photoRing img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#eee}.placeholder{display:grid;place-items:center;height:100%;border-radius:50%;background:#eee;color:#7c6b86;font-weight:900;font-size:10px;text-align:center}
+.info{position:absolute;top:45%;width:100%;text-align:center;padding:0 30px}.service{font-weight:850;font-size:14px}.person{font-weight:950;font-size:30px;color:#64308f;letter-spacing:-.03em;margin:4px 0 8px}.rule{height:1px;background:#6d348e;width:70%;margin:auto}.role{font-weight:800;font-size:14px;margin-top:10px}.titleBadge{display:inline-block;margin-top:10px;background:#7130b3;color:#fff;border-radius:9px;padding:7px 13px;font-size:12px;font-weight:900}
+.meta{position:absolute;top:66%;left:0;width:100%;padding:0 34px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.meta b{display:block;color:#6d2e98;font-size:11px}.meta span{font-family:monospace;font-size:11px;color:#39313e}
+.qrBox{position:absolute;right:30px;bottom:17%;width:105px;height:105px;background:#fff;border-radius:10px;padding:7px;box-shadow:0 5px 20px #0002}.qrBox canvas{width:100%!important;height:100%!important}.qrLabel{position:absolute;right:31px;bottom:14.2%;background:#64308f;color:#fff;border-radius:5px;padding:4px 7px;font-size:8px;font-weight:900}
+.bottom{position:absolute;bottom:0;left:0;right:0;height:21.5%;padding:22px 28px;color:#fff;display:flex;align-items:flex-end;justify-content:space-between}.bottomItem{font-size:9px;display:flex;gap:7px;align-items:center}.bottomItem b{display:block;font-size:10px}.actions{display:flex;gap:10px;margin-top:20px}.action{flex:1;padding:13px;border-radius:11px;font-weight:900;border:1px solid #42364e;background:#0f0c17;color:#fff;cursor:pointer}.action.primary{background:linear-gradient(90deg,#a34de5,#6e2fc3);border:0}
+.features{width:min(1220px,100%);margin:15px auto 0;padding:0 24px 35px}.featureRow{border:1px solid #302b3a;border-radius:20px;background:#0e0c15;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}.feature{padding:22px;border-right:1px solid #302b3a}.feature:last-child{border:0}.feature b{display:block;margin-bottom:7px}.feature span{color:#8f8997;font-size:12px;line-height:1.45}
+footer{text-align:center;color:#71697a;font-size:11px;padding:10px 20px 28px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#f7f3e9;color:#171020;padding:11px 17px;border-radius:999px;font-weight:900;z-index:20;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.hero{grid-template-columns:390px 1fr;gap:25px}h1{font-size:48px}.idcard{max-width:460px}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:20px}.previewWrap{order:-1}.lanyard{max-width:590px}.form{margin-top:24px}.featureRow{grid-template-columns:1fr 1fr}.feature{border-bottom:1px solid #302b3a}.feature:nth-child(2){border-right:0}}
+@media(max-width:520px){.nav{padding:15px 12px}.hero{padding:20px 12px 25px}.hero h1{font-size:39px}.sub{font-size:16px}.form{padding:17px}.idcard{border-radius:19px}.photoRing{width:105px;height:105px}.info{top:43%}.person{font-size:23px}.meta{top:65%;padding:0 22px}.qrBox{width:76px;height:76px;right:18px}.qrLabel{right:18px}.bottom{padding:13px 17px}.strap{height:90px;width:150px;border-width:17px}.featureRow{grid-template-columns:1fr}.feature{border-right:0!important}.hash{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="nav">
+  <div class="logo"><div class="logoMark">HH</div><div>HH GOA '26<small>BUILD • CONNECT • CREATE</small></div></div>
+  <div class="hash">#FrameInGoa</div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>HH Goa '26<br><span class="gradient">Builder ID Card</span></h1>
+    <p class="sub">Create your official builder identity & share it with the world. 🌴</p>
+
+    <div class="form">
+      <div class="step"><span class="num">1</span> Upload Photo</div>
+      <div class="upload" id="drop">
+        <label for="photo" style="display:block;margin:0;color:white;cursor:pointer">
+          <div class="cloud">☁ ↑</div><strong>Click to upload or drag & drop</strong>
+          <span>JPG, PNG, WEBP, HEIC • Max 5MB</span>
+        </label>
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
+        <div class="file" id="file">No photo selected</div>
+      </div>
+
+      <div class="step" style="margin-top:20px"><span class="num">2</span> Your Details</div>
+      <label>Full Name</label><input id="name" maxlength="30" placeholder="Your name">
+      <div class="grid">
+        <div><label>Stack / Role</label><input id="role" maxlength="25" placeholder="Full Stack Developer"></div>
+        <div><label>Location</label><input id="location" maxlength="22" placeholder="Goa, India"></div>
+      </div>
+      <label>Builder Title (Auto)</label>
+      <div class="titleRow"><input id="title" maxlength="25" value="Code Voyager 🚀"><button class="regen" id="regen" title="Generate title">↻</button></div>
+      <label>What are you building?</label><input id="project" maxlength="42" placeholder="Building tools that empower creators.">
+      <button class="generate" id="generate">✦ Generate ID Card</button>
+      <div class="actions"><button class="action" id="share">𝕏 Share to X</button><button class="action primary" id="download">⇩ Download PNG</button></div>
+    </div>
+  </div>
+
+  <div class="previewWrap">
+    <div class="lanyard">
+      <div class="strap"></div><div class="clip"></div>
+      <div class="idcard">
+        <div class="idTop"><div class="event">HH GOA <sup>'26</sup><small>BUILD • CONNECT • CREATE</small></div><div class="badge">BUILDER</div></div>
+        <div class="photoRing"><div class="placeholder" id="placeholder">YOUR<br>PHOTO</div><img id="photoPreview" alt="Uploaded photo" style="display:none"></div>
+        <div class="info">
+          <div class="service">Builder Crew</div><div class="person" id="outName">YOUR NAME</div><div class="rule"></div>
+          <div class="role" id="outRole">Full Stack Developer</div><div class="titleBadge" id="outTitle">Code Voyager 🚀</div>
+        </div>
+        <div class="meta">
+          <div><b>BUILDER ID</b><span id="outId">HH26-BUIL-001</span></div>
+          <div><b>BUILDING</b><span id="outProject">Your next big idea.</span></div>
+          <div><b>LOCATION</b><span id="outLocation">Goa, India</span></div>
+        </div>
+        <div class="qrBox" id="qrBox"></div><div class="qrLabel">SCAN TO VERIFY</div>
+        <div class="bottom"><div class="bottomItem">◷ <div><b>JOIN DATE</b>01 MAY 2024</div></div><div class="bottomItem">✓ <div><b>VERIFIED</b>Builder</div></div><div class="bottomItem">✦ <div><b>EVENT</b>HH Goa '26</div></div></div>
+      </div>
+      <div class="actions" style="max-width:520px;margin:20px auto 0"><button class="action" id="share2">𝕏 Share to X</button><button class="action primary" id="download2">⇩ Download PNG</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="features"><div class="featureRow">
+  <div class="feature"><b>🛡 Official Identity</b><span>Show off your builder identity with pride.</span></div>
+  <div class="feature"><b>ϟ Instant & Easy</b><span>Create in seconds and share everywhere.</span></div>
+  <div class="feature"><b>✓ Verified Builder</b><span>Every card gets a scannable verification QR.</span></div>
+  <div class="feature"><b>🌴 Event Exclusive</b><span>Made for the builders of HH Goa '26.</span></div>
+</div></section>
+<footer>Made with 💜 for the builders of HH Goa '26</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), canvas=document.createElement("canvas"), ctx=canvas.getContext("2d");
+canvas.width=1080;canvas.height=1480;
+let photo=null, photoURL=null;
+const titles=["Code Voyager 🚀","Ship Machine ⚡","AI Alchemist ✦","Bug Hunter 🐛","Cloud Nomad ☁","Product Wizard ✨"];
+const S={name:"YOUR NAME",role:"Full Stack Developer",title:"Code Voyager 🚀",project:"Your next big idea.",location:"Goa, India",id:"HH26-BUIL-001"};
+function toast(t){let e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(window.tm);window.tm=setTimeout(()=>e.classList.remove("show"),2300)}
+function esc(s){return (s||"").trim()}
+function makeId(){let a=(S.name||"BUILDER").replace(/[^a-z0-9]/gi,"").slice(0,4).toUpperCase()||"BUIL";let b=(S.role||"DEV").replace(/[^a-z0-9]/gi,"").slice(0,3).toUpperCase()||"DEV";S.id=`HH26-${a}-${b}-001`}
+function sync(){
+ S.name=esc($("name").value)||"YOUR NAME";S.role=esc($("role").value)||"Full Stack Developer";S.title=esc($("title").value)||"Code Voyager 🚀";S.project=esc($("project").value)||"Your next big idea.";S.location=esc($("location").value)||"Goa, India";makeId();
+ $("outName").textContent=S.name;$("outRole").textContent=S.role;$("outTitle").textContent=S.title;$("outProject").textContent=S.project;$("outLocation").textContent=S.location;$("outId").textContent=S.id;
+ buildQR();
+}
+["name","role","title","project","location"].forEach(id=>$(id).addEventListener("input",sync));
+$("regen").onclick=()=>{$("title").value=titles[Math.floor(Math.random()*titles.length)];sync()}
+function verificationURL(){let base=location.href.split("?")[0].replace(/index\.html$/,"verify.html");if(location.protocol==="file:")base="https://hhgoa26-builder-id.vercel.app/verify.html";return base+"?"+new URLSearchParams({id:S.id,name:S.name,role:S.role,title:S.title,project:S.project,location:S.location})}
+function buildQR(){
+ const box=$("qrBox");box.innerHTML="";
+ try{let qr=qrcode(0,"M");qr.addData(verificationURL());qr.make();box.innerHTML=qr.createSvgTag({cellSize:3,margin:0});let svg=box.querySelector("svg");if(svg){svg.style.width="100%";svg.style.height="100%";svg.style.display="block"}}catch(e){box.innerHTML="<div style='font-size:9px;text-align:center;padding:25px 2px;color:#333'>QR ERROR</div>"}
+}
+async function loadPhoto(file){
+ if(!file)return;if(file.size>6*1024*1024){toast("Please choose a photo under 6MB");return}
+ $("file").textContent=file.name;if(photoURL)URL.revokeObjectURL(photoURL);
+ try{
+  let blob=file;
+  if(/\.hei[cf]$/i.test(file.name)||/heic|heif/i.test(file.type)){if(!window.heic2any)throw Error();let out=await heic2any({blob:file,toType:"image/jpeg",quality:.92});blob=Array.isArray(out)?out[0]:out}
+  photoURL=URL.createObjectURL(blob);let im=new Image();im.onload=()=>{photo=im;$("photoPreview").src=photoURL;$("photoPreview").style.display="block";$("placeholder").style.display="none";toast("Photo added ✓")};im.src=photoURL;
+ }catch(e){toast("Could not read photo — JPG/PNG recommended")}
+}
+$("photo").addEventListener("change",e=>loadPhoto(e.target.files[0]));
+const drop=$("drop");["dragenter","dragover"].forEach(v=>drop.addEventListener(v,e=>{e.preventDefault();drop.classList.add("drag")}));["dragleave","drop"].forEach(v=>drop.addEventListener(v,e=>{e.preventDefault();drop.classList.remove("drag")}));drop.addEventListener("drop",e=>loadPhoto(e.dataTransfer.files[0]));
+
+function rounded(x,y,w,h,r,fill,stroke,lw=1){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke()}}
+function cover(im,x,y,w,h){let ir=im.width/im.height,tr=w/h,sx=0,sy=0,sw=im.width,sh=im.height;if(ir>tr){sw=im.height*tr;sx=(im.width-sw)/2}else{sh=im.width/tr;sy=(im.height-sh)/2}ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h)}
+async function renderPNG(){
+ const W=1080,H=1480;ctx.clearRect(0,0,W,H);
+ let bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#67309a");bg.addColorStop(.43,"#9d4ac8");bg.addColorStop(.435,"#fbf8f0");bg.addColorStop(.79,"#fbf8f0");bg.addColorStop(.795,"#7734b6");bg.addColorStop(1,"#60288f");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#fff";ctx.font="900 48px Arial";ctx.fillText("HH GOA '26",75,92);ctx.font="700 16px Arial";ctx.fillText("BUILD • CONNECT • CREATE",77,120);
+ rounded(855,54,140,45,10,null,"#ffffffaa",2);ctx.font="800 17px Arial";ctx.fillText("BUILDER",882,83);
+ rounded(350,210,380,380,190,"#fff","#d5b7e8",8);if(photo){ctx.save();ctx.beginPath();ctx.arc(540,400,177,0,Math.PI*2);ctx.clip();cover(photo,363,223,354,354);ctx.restore()}else{ctx.fillStyle="#eee";ctx.beginPath();ctx.arc(540,400,177,0,Math.PI*2);ctx.fill();ctx.fillStyle="#6e6375";ctx.textAlign="center";ctx.font="900 25px Arial";ctx.fillText("YOUR PHOTO",540,405);ctx.textAlign="left"} 
+ ctx.fillStyle="#15101c";ctx.textAlign="center";ctx.font="700 24px Arial";ctx.fillText("Builder Crew",540,650);ctx.fillStyle="#64308f";ctx.font="950 55px Arial";ctx.fillText(S.name,540,705);ctx.strokeStyle="#6d348e";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(290,730);ctx.lineTo(790,730);ctx.stroke();ctx.fillStyle="#171020";ctx.font="800 25px Arial";ctx.fillText(S.role,540,772);
+ rounded(405,800,270,54,13,"#7130b3");ctx.fillStyle="#fff";ctx.font="900 21px Arial";ctx.fillText(S.title,540,835);
+ ctx.textAlign="left";ctx.fillStyle="#6d2e98";ctx.font="900 16px Arial";ctx.fillText("BUILDER ID",80,920);ctx.fillStyle="#39313e";ctx.font="700 20px monospace";ctx.fillText(S.id,80,952);ctx.fillStyle="#6d2e98";ctx.font="900 16px Arial";ctx.fillText("BUILDING",80,1010);ctx.fillStyle="#39313e";ctx.font="600 20px Arial";ctx.fillText(S.project,80,1042);ctx.fillStyle="#6d2e98";ctx.font="900 16px Arial";ctx.fillText("LOCATION",80,1090);ctx.fillStyle="#39313e";ctx.font="600 20px Arial";ctx.fillText(S.location,80,1122);
+ const qrTmp=document.createElement("div");qrTmp.style.position="fixed";qrTmp.style.left="-10000px";document.body.appendChild(qrTmp);let q=qrcode(0,"M");q.addData(verificationURL());q.make();qrTmp.innerHTML=q.createSvgTag({cellSize:5,margin:0});let svg=qrTmp.querySelector("svg");let xml=new XMLSerializer().serializeToString(svg);let im=new Image();let blob=new Blob([xml],{type:"image/svg+xml"});let u=URL.createObjectURL(blob);await new Promise(r=>{im.onload=r;im.src=u});rounded(820,910,190,190,16,"#fff");ctx.drawImage(im,835,925,160,160);URL.revokeObjectURL(u);qrTmp.remove();ctx.fillStyle="#fff";ctx.font="900 13px Arial";ctx.textAlign="center";ctx.fillText("SCAN TO VERIFY",915,1118);
+ ctx.textAlign="left";ctx.fillStyle="#fff";ctx.font="700 15px Arial";ctx.fillText("JOIN DATE",75,1285);ctx.font="600 17px Arial";ctx.fillText("01 MAY 2024",75,1312);ctx.fillText("✓ VERIFIED BUILDER",365,1312);ctx.fillText("✦ HH GOA '26",730,1312);ctx.fillStyle="#f1dcff";ctx.font="700 16px Arial";ctx.fillText("#FrameInGoa",75,1375);
+ return new Promise(r=>canvas.toBlob(r,"image/png",1))
+}
+async function download(){let b=await renderPNG(),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`HHGoa26-${S.id}.png`;a.click();toast("PNG downloaded ✓")}
+async function share(){let b=await renderPNG(),f=new File([b],`HHGoa26-${S.id}.png`,{type:"image/png"}),text=`I'm locked in for HH Goa '26 🌴⚡\n${S.name} • ${S.role}\n${verificationURL()}\n#FrameInGoa`;try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[f]}))){await navigator.share({title:"HH Goa '26 Builder ID",text,files:[f]});return}}catch(e){if(e.name==="AbortError")return}let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`HHGoa26-${S.id}.png`;a.click();window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text),"_blank");toast("Card downloaded + X opened")}
+$("generate").onclick=()=>{sync();toast("Your unique ID card is ready ✦");document.querySelector(".previewWrap").scrollIntoView({behavior:"smooth",block:"center"})};
+["download","download2"].forEach(id=>$(id).onclick=download);["share","share2"].forEach(id=>$(id).onclick=share);
+sync();
+</script>
+</body>
+</html>
